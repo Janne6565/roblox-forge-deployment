@@ -1,0 +1,10 @@
+# Generated Rojo projects and built place files (/data/worlds).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: roblox-forge-worlds
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 5Gi

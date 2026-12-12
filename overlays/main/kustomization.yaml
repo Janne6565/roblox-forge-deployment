@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+# Single environment in the `roblox-forge` namespace.
+namespace: roblox-forge
+resources:
+  - ../../base
+  - ingress.yaml
+  - sealed-secrets
+# CI (backend/frontend repos) rewrites these tags via yq and pushes; ArgoCD then auto-syncs.
+images:
+  - name: ghcr.io/janne6565/roblox-forge-backend
+    newTag: placeholder
+  - name: ghcr.io/janne6565/roblox-forge-frontend
+    newTag: placeholder

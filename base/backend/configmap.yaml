@@ -1,0 +1,19 @@
+# Non-secret backend config. Secrets (DB password, JWT secret, OAuth client secret, Claude and
+# Roblox credentials) come from the roblox-forge-backend-secrets SealedSecret.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: roblox-forge-backend-config
+data:
+  DATABASE_URL: jdbc:postgresql://postgres:5432/roblox_forge
+  DATABASE_USER: roblox_forge
+  FORGE_AUTH_MODE: authentik
+  FORGE_OAUTH_CLIENT_ID: roblox-forge
+  FORGE_OAUTH_CALLBACK_URI: https://roblox-forge.jannekeipert.de/api/v1/auth/oauth/authentik/callback
+  FORGE_FRONTEND_URL: https://roblox-forge.jannekeipert.de
+  FORGE_CORS_ALLOWED_ORIGINS: https://roblox-forge.jannekeipert.de
+  FORGE_COOKIE_SECURE: "true"
+  # Generation runs the Claude Code CLI inside the pod with the subscription token
+  # (CLAUDE_CODE_OAUTH_TOKEN from `claude setup-token`).
+  FORGE_GENERATION_PROVIDER: claude-code
+  JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=50

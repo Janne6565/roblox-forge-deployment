@@ -1,0 +1,32 @@
+# One host, same origin: /api goes to the backend, everything else to the SPA.
+# The whole GUI and API require an Authentik sign-in (group roblox-forge-admins), enforced by the backend.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: roblox-forge
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - roblox-forge.jannekeipert.de
+      secretName: roblox-forge-tls
+  rules:
+    - host: roblox-forge.jannekeipert.de
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: backend
+                port:
+                  number: 8080
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: frontend
+                port:
+                  number: 80
