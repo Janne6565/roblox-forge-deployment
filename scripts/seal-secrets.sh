@@ -32,10 +32,10 @@ random_secret() {
 
 # Reads a hidden value into the variable named $2.
 ask() {
-  local value
-  read -rsp "$1: " value
+  local __ask_input
+  read -rsp "$1: " __ask_input
   echo >&2
-  printf -v "$2" '%s' "$value"
+  printf -v "$2" '%s' "$__ask_input"
 }
 
 seal_file() { # name -> sealed yaml on stdout, plain secret yaml on stdin
@@ -125,15 +125,17 @@ PY
 }
 
 set_key() {
-  local key=$1 value
+  local key=$1 secret_value sealed
   case "$key" in
     CLAUDE_CODE_OAUTH_TOKEN|ROBLOX_OPEN_CLOUD_API_KEY) ;;
     *) echo "Unsupported key: $key" >&2; exit 1 ;;
   esac
   [[ -e "$OUT/backend-secrets.yaml" ]] || { echo "Run 'init' first." >&2; exit 1; }
   fetch_cert
-  ask "$key" value
-  upsert_encrypted_key "$OUT/backend-secrets.yaml" "$key" "$(printf '%s' "$value" | seal_raw "$NS" "$BACKEND_SECRET")"
+  ask "$key" secret_value
+  [[ -n "$secret_value" ]] || { echo "Empty value, nothing changed." >&2; exit 1; }
+  sealed=$(printf '%s' "$secret_value" | seal_raw "$NS" "$BACKEND_SECRET")
+  upsert_encrypted_key "$OUT/backend-secrets.yaml" "$key" "$sealed"
   echo "Updated $key in $OUT/backend-secrets.yaml"
 }
 
