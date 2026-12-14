@@ -14,7 +14,7 @@ data:
   # and create the codes in the admin console.
   FORGE_INVITE_REQUIRED: "true"
   # Roblox OAuth app (Creator Hub → OAuth 2.0 apps). Its client secret is in the SealedSecret.
-  ROBLOX_OAUTH_CLIENT_ID: ""
+  ROBLOX_OAUTH_CLIENT_ID: "7480302182947283537"
   ROBLOX_OAUTH_CALLBACK_URI: https://roblox-forge.jannekeipert.de/api/v1/roblox/oauth/callback
   # Optional SMTP for verification and "build ready" mails. Without a host, new accounts count as
   # verified and mails are only logged. SPRING_MAIL_PASSWORD goes into the SealedSecret.
