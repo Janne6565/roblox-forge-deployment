@@ -25,8 +25,9 @@ credits and watch the build queue. Authentik is no longer involved: the
 `authentik-roblox-forge-blueprint.yaml` provider and the `ROBLOX_FORGE_OAUTH_CLIENT_SECRET` key in
 `cluster-deployment` can be removed.
 
-Without `SPRING_MAIL_HOST` new accounts count as verified and mails are only logged; set the
-`SPRING_MAIL_*` values in the config map (password via the secret) to send verification mails.
+Mail goes through the in-cluster Mail Service. Mint a send-scoped key in the Mail Manager and seal
+it with `scripts/seal-secrets.sh set FORGE_MAIL_API_KEY`; without it new accounts count as verified
+and mails are only logged.
 
 ## Roblox OAuth (publishing)
 
@@ -59,7 +60,7 @@ Fresh setup: `claude setup-token`, then `scripts/seal-secrets.sh init`.
 
 | SealedSecret | Keys |
 |---|---|
-| `roblox-forge-backend-secrets` | `DATABASE_PASSWORD`, `FORGE_JWT_SECRET`, `FORGE_ENCRYPTION_KEY`, `FORGE_ADMIN_EMAILS`, `CLAUDE_CODE_OAUTH_TOKEN`, `ROBLOX_OAUTH_CLIENT_SECRET`, `SPRING_MAIL_PASSWORD` |
+| `roblox-forge-backend-secrets` | `DATABASE_PASSWORD`, `FORGE_JWT_SECRET`, `FORGE_ENCRYPTION_KEY`, `FORGE_ADMIN_EMAILS`, `CLAUDE_CODE_OAUTH_TOKEN`, `ROBLOX_OAUTH_CLIENT_SECRET`, `FORGE_MAIL_API_KEY` |
 | `roblox-forge-postgres-secrets` | `POSTGRES_PASSWORD` (= `DATABASE_PASSWORD`) |
 | `ghcr-pull-secret` | dockerconfigjson for ghcr.io (the images are private) |
 

@@ -5,7 +5,7 @@
 #   scripts/seal-secrets.sh init          first setup: all secrets
 #   scripts/seal-secrets.sh set KEY       (re-)seal one backend key
 #        KEY: FORGE_ADMIN_EMAILS | CLAUDE_CODE_OAUTH_TOKEN | ROBLOX_OAUTH_CLIENT_SECRET
-#             | SPRING_MAIL_PASSWORD | FORGE_ENCRYPTION_KEY (generated, nothing to type)
+#             | FORGE_MAIL_API_KEY | FORGE_ENCRYPTION_KEY (generated, nothing to type)
 #   scripts/seal-secrets.sh remove KEY    drop a key that is no longer used
 #        (e.g. FORGE_OAUTH_CLIENT_SECRET, ROBLOX_OPEN_CLOUD_API_KEY from the pre-Brixel setup)
 #
@@ -96,13 +96,13 @@ init() {
   fi
   fetch_cert
 
-  local admin_emails claude_token roblox_secret mail_password ghcr_token ghcr_user
+  local admin_emails claude_token roblox_secret mail_api_key ghcr_token ghcr_user
   read -rp "Admin e-mail(s), comma-separated (they sign up without invite code): " admin_emails
   [[ -n "$admin_emails" ]] || { echo "At least one admin e-mail is required." >&2; exit 1; }
   ask "Claude Code token (output of 'claude setup-token')" claude_token
   [[ -n "$claude_token" ]] || { echo "The Claude Code token is required." >&2; exit 1; }
   ask "Roblox OAuth client secret (Enter = set later)" roblox_secret
-  ask "SMTP password (Enter = no mail)" mail_password
+  ask "Mail Service API key, send-scoped (Enter = no mail)" mail_api_key
   read -rp "GitHub user for ghcr.io pulls [Janne6565]: " ghcr_user
   ghcr_user=${ghcr_user:-Janne6565}
   ask "GitHub token with read:packages (for image pulls)" ghcr_token
@@ -121,7 +121,7 @@ FORGE_ENCRYPTION_KEY=$encryption_key
 FORGE_ADMIN_EMAILS=$admin_emails
 CLAUDE_CODE_OAUTH_TOKEN=$claude_token
 ROBLOX_OAUTH_CLIENT_SECRET=$roblox_secret
-SPRING_MAIL_PASSWORD=$mail_password
+FORGE_MAIL_API_KEY=$mail_api_key
 ENV
   kubectl create secret generic "$BACKEND_SECRET" -n "$NS" --dry-run=client -o yaml \
     --from-env-file="$WORK/backend.env" | seal_file > "$OUT/backend-secrets.yaml"
@@ -147,7 +147,7 @@ PY
 set_key() {
   local key=$1 secret_value sealed
   case "$key" in
-    FORGE_ADMIN_EMAILS|CLAUDE_CODE_OAUTH_TOKEN|ROBLOX_OAUTH_CLIENT_SECRET|SPRING_MAIL_PASSWORD|FORGE_ENCRYPTION_KEY) ;;
+    FORGE_ADMIN_EMAILS|CLAUDE_CODE_OAUTH_TOKEN|ROBLOX_OAUTH_CLIENT_SECRET|FORGE_MAIL_API_KEY|FORGE_ENCRYPTION_KEY) ;;
     *) echo "Unsupported key: $key" >&2; exit 1 ;;
   esac
   [[ -e "$OUT/backend-secrets.yaml" ]] || { echo "Run 'init' first." >&2; exit 1; }

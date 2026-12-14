@@ -1,5 +1,5 @@
 # Non-secret backend config. Secrets (DB password, JWT/encryption keys, admin e-mails, Claude token,
-# Roblox OAuth client secret, SMTP password) come from the roblox-forge-backend-secrets SealedSecret.
+# Roblox OAuth client secret, Mail Service API key) come from the roblox-forge-backend-secrets SealedSecret.
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -16,12 +16,9 @@ data:
   # Roblox OAuth app (Creator Hub → OAuth 2.0 apps). Its client secret is in the SealedSecret.
   ROBLOX_OAUTH_CLIENT_ID: "7480302182947283537"
   ROBLOX_OAUTH_CALLBACK_URI: https://roblox-forge.jannekeipert.de/api/v1/roblox/oauth/callback
-  # Optional SMTP for verification and "build ready" mails. Without a host, new accounts count as
-  # verified and mails are only logged. SPRING_MAIL_PASSWORD goes into the SealedSecret.
-  SPRING_MAIL_HOST: ""
-  SPRING_MAIL_PORT: "587"
-  SPRING_MAIL_USERNAME: ""
-  FORGE_MAIL_FROM: Brixel <no-reply@jannekeipert.de>
+  # Verification and "build ready" mails go through the in-cluster Mail Service (the backend's
+  # default FORGE_MAIL_BASE_URL). Its send-scoped key, FORGE_MAIL_API_KEY, is in the SealedSecret;
+  # without it new accounts count as verified and mails are only logged.
   # Builds running at once across all users; each is a Claude Code run plus rojo in this pod.
   FORGE_BUILDS_MAX_CONCURRENT: "2"
   # Default plan for every account (admins can override per user).
