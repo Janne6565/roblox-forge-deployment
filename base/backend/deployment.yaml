@@ -7,7 +7,8 @@ metadata:
     reloader.stakater.com/auto: "true"
 spec:
   # One replica with a ReadWriteOnce volume; Recreate so the old pod releases it first.
-  # Running implementations are marked failed on startup (StartupRecovery) and can be retried.
+  # The build queue lives in the database: builds interrupted by a restart are marked failed on
+  # startup (not charged) and can be fixed or rebuilt.
   replicas: 1
   strategy:
     type: Recreate
@@ -63,10 +64,10 @@ spec:
               cpu: "250m"
               memory: "768Mi"
             limits:
-              # Claude Code and rojo run as child processes inside this cgroup,
-              # next to the JVM (capped at 50% via MaxRAMPercentage).
-              cpu: "2000m"
-              memory: "2Gi"
+              # Claude Code and rojo run as child processes inside this cgroup (up to
+              # FORGE_BUILDS_MAX_CONCURRENT at once), next to the JVM (40% via MaxRAMPercentage).
+              cpu: "3000m"
+              memory: "3Gi"
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
@@ -87,7 +88,7 @@ spec:
             claimName: roblox-forge-worlds
         - name: home
           emptyDir:
-            sizeLimit: 512Mi
+            sizeLimit: 1Gi
         - name: tmp
           emptyDir:
-            sizeLimit: 2Gi
+            sizeLimit: 4Gi

@@ -1,5 +1,5 @@
 # One host, same origin: /api goes to the backend, everything else to the SPA.
-# The whole GUI and API require an Authentik sign-in (group roblox-forge-admins), enforced by the backend.
+# Accounts are native to the backend (invite-only sign-up); the refresh cookie needs one origin.
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
