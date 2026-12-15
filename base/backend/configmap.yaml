@@ -16,6 +16,10 @@ data:
   # Roblox OAuth app (Creator Hub → OAuth 2.0 apps). Its client secret is in the SealedSecret.
   ROBLOX_OAUTH_CLIENT_ID: "7480302182947283537"
   ROBLOX_OAUTH_CALLBACK_URI: https://brixel.live/api/v1/roblox/oauth/callback
+  # "Continue with Google": Google Cloud project brixel-517809, OAuth client "Brixel Web".
+  # Its secret (GOOGLE_OAUTH_CLIENT_SECRET) is in the SealedSecret.
+  GOOGLE_OAUTH_CLIENT_ID: 740925886386-s2plu4qghm31rkjvkl7b3a8hmr6ivpho.apps.googleusercontent.com
+  GOOGLE_OAUTH_CALLBACK_URI: https://brixel.live/api/v1/auth/google/callback
   # Verification and "build ready" mails go through the in-cluster Mail Service (the backend's
   # default FORGE_MAIL_BASE_URL). Its send-scoped key, FORGE_MAIL_API_KEY, is in the SealedSecret;
   # without it new accounts count as verified and mails are only logged.

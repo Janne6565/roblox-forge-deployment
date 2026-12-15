@@ -42,6 +42,14 @@ Put its client id into `ROBLOX_OAUTH_CLIENT_ID` (config map) and seal the client
 `scripts/seal-secrets.sh set ROBLOX_OAUTH_CLIENT_SECRET`. Until both are set, the app works but the
 Roblox panels say publishing isn't set up.
 
+## Google sign-in
+
+"Continue with Google" uses the OAuth client "Brixel Web" in Google Cloud project
+`brixel-517809` (redirect URIs `https://brixel.live/api/v1/auth/google/callback` and
+`http://localhost:8080/api/v1/auth/google/callback`). Client id in the config map, secret via
+`scripts/seal-secrets.sh set GOOGLE_OAUTH_CLIENT_SECRET`. While the consent screen is in testing
+mode only listed test users can sign in; publish it under Audience for everyone.
+
 ## Secrets
 
 All secrets are SealedSecrets, created with `scripts/seal-secrets.sh` (run it yourself; it never
@@ -61,7 +69,7 @@ Fresh setup: `claude setup-token`, then `scripts/seal-secrets.sh init`.
 
 | SealedSecret | Keys |
 |---|---|
-| `roblox-forge-backend-secrets` | `DATABASE_PASSWORD`, `FORGE_JWT_SECRET`, `FORGE_ENCRYPTION_KEY`, `FORGE_ADMIN_EMAILS`, `CLAUDE_CODE_OAUTH_TOKEN`, `ROBLOX_OAUTH_CLIENT_SECRET`, `FORGE_MAIL_API_KEY` |
+| `roblox-forge-backend-secrets` | `DATABASE_PASSWORD`, `FORGE_JWT_SECRET`, `FORGE_ENCRYPTION_KEY`, `FORGE_ADMIN_EMAILS`, `CLAUDE_CODE_OAUTH_TOKEN`, `ROBLOX_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_CLIENT_SECRET`, `FORGE_MAIL_API_KEY` |
 | `roblox-forge-postgres-secrets` | `POSTGRES_PASSWORD` (= `DATABASE_PASSWORD`) |
 | `ghcr-pull-secret` | dockerconfigjson for ghcr.io (the images are private) |
 

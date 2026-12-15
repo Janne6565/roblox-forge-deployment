@@ -4,7 +4,7 @@
 #
 #   scripts/seal-secrets.sh init          first setup: all secrets
 #   scripts/seal-secrets.sh set KEY       (re-)seal one backend key
-#        KEY: FORGE_ADMIN_EMAILS | CLAUDE_CODE_OAUTH_TOKEN | ROBLOX_OAUTH_CLIENT_SECRET
+#        KEY: FORGE_ADMIN_EMAILS | CLAUDE_CODE_OAUTH_TOKEN | ROBLOX_OAUTH_CLIENT_SECRET | GOOGLE_OAUTH_CLIENT_SECRET
 #             | FORGE_MAIL_API_KEY | FORGE_ENCRYPTION_KEY (generated, nothing to type)
 #   scripts/seal-secrets.sh remove KEY    drop a key that is no longer used
 #        (e.g. FORGE_OAUTH_CLIENT_SECRET, ROBLOX_OPEN_CLOUD_API_KEY from the pre-Brixel setup)
@@ -147,7 +147,7 @@ PY
 set_key() {
   local key=$1 secret_value sealed
   case "$key" in
-    FORGE_ADMIN_EMAILS|CLAUDE_CODE_OAUTH_TOKEN|ROBLOX_OAUTH_CLIENT_SECRET|FORGE_MAIL_API_KEY|FORGE_ENCRYPTION_KEY) ;;
+    FORGE_ADMIN_EMAILS|CLAUDE_CODE_OAUTH_TOKEN|ROBLOX_OAUTH_CLIENT_SECRET|GOOGLE_OAUTH_CLIENT_SECRET|FORGE_MAIL_API_KEY|FORGE_ENCRYPTION_KEY) ;;
     *) echo "Unsupported key: $key" >&2; exit 1 ;;
   esac
   [[ -e "$OUT/backend-secrets.yaml" ]] || { echo "Run 'init' first." >&2; exit 1; }
