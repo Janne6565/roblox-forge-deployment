@@ -5,6 +5,7 @@ namespace: roblox-forge
 resources:
   - ../../base
   - ingress.yaml
+  - redirects.yaml
   - sealed-secrets
 # CI (backend/frontend repos) rewrites these tags via yq and pushes; ArgoCD then auto-syncs.
 images:

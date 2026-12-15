@@ -7,15 +7,15 @@ metadata:
 data:
   DATABASE_URL: jdbc:postgresql://postgres:5432/roblox_forge
   DATABASE_USER: roblox_forge
-  FORGE_FRONTEND_URL: https://roblox-forge.jannekeipert.de
-  FORGE_CORS_ALLOWED_ORIGINS: https://roblox-forge.jannekeipert.de
+  FORGE_FRONTEND_URL: https://brixel.live
+  FORGE_CORS_ALLOWED_ORIGINS: https://brixel.live
   FORGE_COOKIE_SECURE: "true"
   # Closed beta: sign-up needs an invite code. Admins (FORGE_ADMIN_EMAILS, in the secret) are exempt
   # and create the codes in the admin console.
   FORGE_INVITE_REQUIRED: "true"
   # Roblox OAuth app (Creator Hub → OAuth 2.0 apps). Its client secret is in the SealedSecret.
   ROBLOX_OAUTH_CLIENT_ID: "7480302182947283537"
-  ROBLOX_OAUTH_CALLBACK_URI: https://roblox-forge.jannekeipert.de/api/v1/roblox/oauth/callback
+  ROBLOX_OAUTH_CALLBACK_URI: https://brixel.live/api/v1/roblox/oauth/callback
   # Verification and "build ready" mails go through the in-cluster Mail Service (the backend's
   # default FORGE_MAIL_BASE_URL). Its send-scoped key, FORGE_MAIL_API_KEY, is in the SealedSecret;
   # without it new accounts count as verified and mails are only logged.

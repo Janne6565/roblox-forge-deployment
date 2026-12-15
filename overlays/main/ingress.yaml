@@ -8,12 +8,21 @@ metadata:
     cert-manager.io/cluster-issuer: letsencrypt-prod
 spec:
   ingressClassName: traefik
+  # Certificates for the redirect hosts (redirects.yaml) are requested here too: a second
+  # annotated Ingress naming the same secrets would make cert-manager fight over them. Each host
+  # has its own secret, so one failing challenge cannot block the others.
   tls:
+    - hosts:
+        - brixel.live
+      secretName: brixel-live-tls
+    - hosts:
+        - www.brixel.live
+      secretName: www-brixel-live-tls
     - hosts:
         - roblox-forge.jannekeipert.de
       secretName: roblox-forge-tls
   rules:
-    - host: roblox-forge.jannekeipert.de
+    - host: brixel.live
       http:
         paths:
           - path: /api

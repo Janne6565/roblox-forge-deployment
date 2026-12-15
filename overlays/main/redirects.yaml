@@ -1,0 +1,56 @@
+# Hosts that only send people to https://brixel.live, keeping the path: the pre-Brixel
+# roblox-forge.jannekeipert.de and www.brixel.live. Everything redirects, /api included: there
+# are no installed clients with the old host compiled in, and the refresh cookie belongs to one
+# origin anyway.
+#
+# A separate Ingress because the router.middlewares annotation applies to every router of its
+# Ingress. No cert-manager annotation here: ingress.yaml requests these hosts' certificates.
+# cert-manager's own /.well-known/acme-challenge route is a longer path, so renewals still work.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: redirect-to-brixel-live
+spec:
+  redirectRegex:
+    regex: ^https?://[^/]+(.*)$
+    replacement: https://brixel.live${1}
+    permanent: true
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: brixel-redirects
+  annotations:
+    # The namespace is part of the reference, which is why this lives in the overlay.
+    traefik.ingress.kubernetes.io/router.middlewares: roblox-forge-redirect-to-brixel-live@kubernetescrd
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - www.brixel.live
+      secretName: www-brixel-live-tls
+    - hosts:
+        - roblox-forge.jannekeipert.de
+      secretName: roblox-forge-tls
+  rules:
+    # Never reached: the middleware answers first. An Ingress path needs a backend.
+    - host: www.brixel.live
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: frontend
+                port:
+                  number: 80
+    - host: roblox-forge.jannekeipert.de
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: frontend
+                port:
+                  number: 80

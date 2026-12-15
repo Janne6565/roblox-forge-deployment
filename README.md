@@ -1,7 +1,8 @@
 # roblox-forge-deployment
 
 Kustomize manifests for **Brixel** (formerly Roblox Forge) on `k3s-01`, served at
-https://roblox-forge.jannekeipert.de. ArgoCD (`roblox-forge` Application in
+https://brixel.live (the old https://roblox-forge.jannekeipert.de and www.brixel.live redirect
+there). ArgoCD (`roblox-forge` Application in
 `cluster-deployment`) syncs `overlays/main` into the `roblox-forge` namespace.
 Nothing here is applied by hand.
 
@@ -34,7 +35,7 @@ and mails are only logged.
 Each user connects their own Roblox account and picks the experiences Brixel may publish to.
 Register an OAuth 2.0 app in the Creator Hub (Credentials → OAuth 2.0 apps):
 
-- Redirect URL: `https://roblox-forge.jannekeipert.de/api/v1/roblox/oauth/callback`
+- Redirect URL: `https://brixel.live/api/v1/roblox/oauth/callback`
 - Scopes: `openid`, `profile`, `universe:read`, `asset:read`, `asset:write`
 
 Put its client id into `ROBLOX_OAUTH_CLIENT_ID` (config map) and seal the client secret with
