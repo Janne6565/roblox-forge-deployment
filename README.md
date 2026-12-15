@@ -36,7 +36,7 @@ Each user connects their own Roblox account and picks the experiences Brixel may
 Register an OAuth 2.0 app in the Creator Hub (Credentials → OAuth 2.0 apps):
 
 - Redirect URL: `https://brixel.live/api/v1/roblox/oauth/callback`
-- Scopes: `openid`, `profile`, `universe:read`, `asset:read`, `asset:write`
+- Scopes: `openid`, `profile`, `universe:read`, `universe.place:write`, `asset:read`, `asset:write`
 
 Put its client id into `ROBLOX_OAUTH_CLIENT_ID` (config map) and seal the client secret with
 `scripts/seal-secrets.sh set ROBLOX_OAUTH_CLIENT_SECRET`. Until both are set, the app works but the
