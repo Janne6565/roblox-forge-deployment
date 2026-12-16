@@ -10,6 +10,6 @@ resources:
 # CI (backend/frontend repos) rewrites these tags via yq and pushes; ArgoCD then auto-syncs.
 images:
   - name: ghcr.io/janne6565/roblox-forge-backend
-    newTag: main-174f287
+    newTag: main-bcf3c59
   - name: ghcr.io/janne6565/roblox-forge-frontend
     newTag: main-63392ed
