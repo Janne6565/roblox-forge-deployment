@@ -7,8 +7,8 @@ metadata:
     reloader.stakater.com/auto: "true"
 spec:
   # One replica with a ReadWriteOnce volume; Recreate so the old pod releases it first.
-  # The build queue lives in the database: builds interrupted by a restart are marked failed on
-  # startup (not charged) and can be fixed or rebuilt.
+  # The build queue lives in the database: running builds pause on shutdown (or are found RUNNING
+  # after a crash) and the new pod continues their Claude Code sessions from /data/worlds/claude.
   replicas: 1
   strategy:
     type: Recreate

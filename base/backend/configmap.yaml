@@ -34,4 +34,7 @@ data:
   # Generation runs the Claude Code CLI inside the pod with the subscription token
   # (CLAUDE_CODE_OAUTH_TOKEN from `claude setup-token`).
   FORGE_GENERATION_PROVIDER: claude-code
+  # Claude Code's config dir, on the worlds volume: build sessions saved there let a build that
+  # was paused (usage limit, pod restart) continue after the pod is replaced.
+  FORGE_CLAUDE_CONFIG_DIR: /data/worlds/claude
   JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=40
