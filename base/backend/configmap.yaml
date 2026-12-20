@@ -44,6 +44,9 @@ data:
   # which models are offered under Admin → Models.
   FORGE_CODEX_ENABLED: "true"
   FORGE_CODEX_HOME: /data/worlds/codex
+  # The same for anyone running `codex` in the pod (e.g. `codex login --device-auth`), so a
+  # login always lands on the volume instead of the pod's home, which a restart wipes.
+  CODEX_HOME: /data/worlds/codex
   # Codex sandboxes its commands with bubblewrap, which needs user namespaces the pod does not get;
   # the pod is the boundary instead, as it is for Claude Code.
   FORGE_CODEX_SANDBOX: danger-full-access
