@@ -37,6 +37,16 @@ data:
   # Claude Code's config dir, on the worlds volume: build sessions saved there let a build that
   # was paused (usage limit, pod restart) continue after the pod is replaced.
   FORGE_CLAUDE_CONFIG_DIR: /data/worlds/claude
+  # OpenAI models (GPT-6.3 Astra and others) through the Codex CLI that ships in the image.
+  # Off until Codex is signed in: its login (ChatGPT plan, `codex login --device-auth` run in the
+  # pod) lives in FORGE_CODEX_HOME on the worlds volume, where Codex also refreshes it. An API key
+  # instead goes into the SealedSecret as CODEX_API_KEY. Admins pick which models are offered
+  # under Admin → Models.
+  FORGE_CODEX_ENABLED: "false"
+  FORGE_CODEX_HOME: /data/worlds/codex
+  # Codex sandboxes its commands with bubblewrap, which needs user namespaces the pod does not get;
+  # the pod is the boundary instead, as it is for Claude Code.
+  FORGE_CODEX_SANDBOX: danger-full-access
   # Attachments creators send with their ideas live in MinIO's private bucket
   # brixel-attachments (cluster-deployment, infrastructure/minio.yaml). The backend
   # streams them itself, so the in-cluster Service is enough. FORGE_S3_SECRET_KEY is sealed.
