@@ -12,4 +12,4 @@ images:
   - name: ghcr.io/janne6565/roblox-forge-backend
     newTag: main-126d28a
   - name: ghcr.io/janne6565/roblox-forge-frontend
-    newTag: main-dca3b82
+    newTag: main-e68f5b0
